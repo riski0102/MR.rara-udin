@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f1e9" />
+  <meta name="description" content="Undangan pernikahan digital. Merupakan suatu kehormatan bagi kami apabila Anda berkenan hadir." />
+  <title>Undangan Pernikahan | Nama Mempelai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="loading-screen" id="loadingScreen" aria-hidden="true"><span class="loading-mark">♡</span><span>Menyiapkan undangan...</span></div>
+
+  <main>
+    <!-- Sampul undangan (Split 70/30) -->
+    <section class="cover" id="cover" aria-label="Sampul undangan">
+      
+      <!-- Panel Kiri (70%) -->
+      <div class="cover-left-panel" aria-hidden="true">
+        <div class="cover-left-copy">
+          <p>The Wedding Of</p>
+          <h2><span id="coverLeftBride">rara</span> &amp; <span id="coverLeftGroom">udin saputra</span></h2>
+          <div class="cover-left-date" id="coverLeftDate">10 . 10 . 2026</div>
+        </div>
+      </div>
+
+      <!-- Panel Kanan (30%) -->
+      <div class="cover-inner">
+        <!-- VIDEO BACKGROUND KANAN -->
+        <video autoplay loop muted playsinline class="bg-video-kanan">
+          <source src="anime-background.mp4" type="video/mp4">
+        </video>
+
+        <!-- TEKS UNDANGAN KANAN -->
+        <div class="content-kanan">
+          <p class="eyebrow">THE WEDDING OF</p>
+          <div class="cover-monogram" aria-hidden="true">&</div>
+          <p class="cover-kicker">Bismillahirrahmanirrahim</p>
+          <h1><span id="coverBride">rara</span><i>&</i><span id="coverGroom">udin saputra</span></h1>
+          <div class="thin-rule"><span>✦</span></div>
+          <p class="cover-date" id="coverDate">Minggu, 20 Desember 2026</p>
+          <p class="guest-label">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+          <p class="guest-name" id="guestName">Tamu Undangan</p>
+          <button class="button button-dark" id="openInvitation" type="button"><span aria-hidden="true">✉</span> Buka Undangan</button>
+          <p class="cover-note">Mohon maaf apabila ada kesalahan penulisan nama/gelar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTEN BAWAH UNDANGAN -->
+    <div class="site-content" id="siteContent" aria-hidden="true">
+      <nav class="top-nav" aria-label="Navigasi undangan">
+        <a href="#home" class="nav-brand" id="navBrand">A <span>&</span> B</a>
+      </nav>
+
+      <!-- Menu Melayang Kanan -->
+      <div class="floating-dock" aria-label="Menu Cepat">
+        <!-- 1. Photobooth -->
+        <button type="button" class="dock-item dock-photo" id="openPhotobooth" title="Photobooth">
+          <span class="dock-tab">Photobooth <small>›</small></span>
+          <span class="dock-icon-bg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+          </span>
+        </button>
+
+        <span class="dock-divider"></span>
+
+        <!-- 2. Scroll + Progress Ring -->
+        <button type="button" class="dock-item dock-scroll" id="scrollBtn" aria-label="Gulir halaman">
+          <svg class="progress-ring" width="40" height="40" viewBox="0 0 40 40">
+            <circle class="ring-bg" cx="20" cy="20" r="18" />
+            <circle class="ring-fill" id="scrollRing" cx="20" cy="20" r="18" />
+          </svg>
+          <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 4v14M6 12l6 6 6-6M5 4h14"/>
+          </svg>
+        </button>
+
+        <span class="dock-divider"></span>
+
+        <!-- 3. Musik (pakai ID bawaan script.js kamu) -->
+        <button type="button" class="dock-item dock-music" id="musicToggle" aria-label="Putar musik">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Hero -->
+      <section class="hero section" id="home">
+        <div class="hero-image-wrap">
+          <img class="hero-image" id="heroImage" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85" alt="Ilustrasi suasana pernikahan" />
+          <div class="hero-image-overlay"></div>
+          <div class="hero-image-caption"><span>THE BEGINNING OF</span><strong>Our Forever</strong></div>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+          <h2>Assalamu’alaikum<br /><em>Warahmatullahi Wabarakatuh</em></h2>
+          <p class="intro-copy">Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami. Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+          <div class="couple-names"><span id="heroBride">Nama Mempelai Wanita</span><b>&</b><span id="heroGroom">Nama Mempelai Pria</span></div>
+          <p class="hero-date" id="heroDate">Minggu, 20 Desember 2026</p>
+          <a class="text-link" href="#couple">
+            <span>Kenali Kami</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- Kutipan -->
+      <section class="quote-section section">
+        <div class="ornament">❧</div>
+        <p class="eyebrow">A SACRED PROMISE</p>
+        <blockquote>“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan-pasangan dari jenismu sendiri, supaya kamu merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.”</blockquote>
+        <p class="quote-source">QS. Ar-Rum: 21</p>
+        <div class="thin-rule"><span>✦</span></div>
+      </section>
+
+      <!-- Profil pengantin -->
+      <section class="couple-section section" id="couple">
+        <div class="section-heading"><p class="eyebrow">TWO HEARTS, ONE PROMISE</p><h2>Memperkenalkan <em>Kedua Mempelai</em></h2><p>Dengan penuh rasa syukur, kami memohon doa restu untuk memulai perjalanan baru bersama.</p></div>
+        <div class="couple-grid">
+          <article class="person-card">
+            <div class="person-photo-frame"><img id="brideImage" src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=900&q=85" alt="Foto mempelai wanita" loading="lazy" /></div>
+            <p class="person-role">THE BRIDE</p><h3 id="brideName">Nama Mempelai Wanita</h3><p class="arabic-name" id="brideArabic">—</p>
+            <p class="person-parent" id="brideParents">Putri dari Bapak Nama Ayah dan Ibu Nama Ibu</p>
+            <a class="social-link" id="brideSocial" href="#couple" target="_blank" rel="noopener">Instagram ↗</a>
+          </article>
+          <div class="couple-ampersand" aria-hidden="true">&</div>
+          <article class="person-card">
+            <div class="person-photo-frame"><img id="groomImage" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85" alt="Foto mempelai pria" loading="lazy" /></div>
+            <p class="person-role">THE GROOM</p><h3 id="groomName">Nama Mempelai Pria</h3><p class="arabic-name" id="groomArabic">—</p>
+            <p class="person-parent" id="groomParents">Putra dari Bapak Nama Ayah dan Ibu Nama Ibu</p>
+            <a class="social-link" id="groomSocial" href="#couple" target="_blank" rel="noopener">Instagram ↗</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Countdown -->
+      <section class="countdown-section section">
+        <div class="countdown-bg"></div><div class="countdown-content">
+          <p class="eyebrow">SAVE THE DATE</p><h2>Menuju Hari <em>Bahagia</em></h2><p class="countdown-subtitle" id="countdownDateText">Kami menantikan kehadiran Anda</p>
+          <div class="countdown" aria-label="Hitung mundur pernikahan"><div><strong id="days">00</strong><span>Hari</span></div><div><strong id="hours">00</strong><span>Jam</span></div><div><strong id="minutes">00</strong><span>Menit</span></div><div><strong id="seconds">00</strong><span>Detik</span></div></div>
+        </div>
+      </section>
+
+      <!-- Cerita cinta -->
+      <section class="story-section section" id="story">
+        <div class="section-heading"><p class="eyebrow">OUR JOURNEY</p><h2>Cerita <em>Cinta Kami</em></h2><p>Setiap pertemuan memiliki cerita, dan setiap cerita membawa kami menuju hari ini.</p></div>
+        <div class="timeline" id="storyTimeline">
+          <article class="timeline-item"><span class="timeline-dot"></span><p class="timeline-date">Awal Pertemuan</p><h3>Berawal dari Sapa</h3><p>Semua bermula di ruang kelas SMA. Dari teman sekelas sekaligus teman sebangku yang awalnya hanya berbagi catatan dan tawa di sela pelajaran, perlahan tumbuh rasa yang tak lagi sekadar teman biasa.</p></article>
+          <article class="timeline-item"><span class="timeline-dot"></span><p class="timeline-date">Hari yang Istimewa</p><h3>Memantapkan Hati</h3><p>Dari masa berseragam putih abu-abu hingga melangkah ke fase dewasa, kami belajar saling menjaga, bertumbuh, dan meyakinkan hati bahwa satu sama lain adalah tempat pulang yang sebenarnya.</p></article>
+          <article class="timeline-item"><span class="timeline-dot"></span><p class="timeline-date">Hari Ini</p><h3>Menuju Selamanya</h3><p>Kini, kisah yang dulu dimulai dari bangku sekolah itu kami ikrarkan dengan restu keluarga dan doa orang-orang terkasih, untuk melangkah bersama membangun rumah tangga selamanya.</p></article>
+        </div>
+      </section>
+
+      <!-- Acara -->
+      <section class="event-section section" id="event">
+        <div class="section-heading"><p class="eyebrow">JOIN OUR CELEBRATION</p><h2>Rangkaian <em>Acara</em></h2><p>Dengan penuh kebahagiaan, kami mengundang Anda untuk hadir di hari istimewa kami.</p></div>
+        <div class="event-grid">
+          <article class="event-card"><div class="event-symbol">✧</div><p class="person-role">THE SACRED VOW</p><h3>Akad Nikah</h3><div class="event-detail"><span>▦</span><p id="akadDate">Minggu, 20 Desember 2026</p></div><div class="event-detail"><span>◷</span><p id="akadTime">08.00 WIB – Selesai</p></div><div class="event-detail"><span>⌖</span><p id="akadLocation">Nama tempat, alamat lengkap</p></div><a id="akadMap" class="button button-outline" href="https://maps.google.com" target="_blank" rel="noopener">Lihat Lokasi ↗</a></article>
+          <article class="event-card"><div class="event-symbol">❀</div><p class="person-role">LET'S CELEBRATE</p><h3>Resepsi</h3><div class="event-detail"><span>▦</span><p id="resepsiDate">Minggu, 20 Desember 2026</p></div><div class="event-detail"><span>◷</span><p id="resepsiTime">11.00 WIB – 14.00 WIB</p></div><div class="event-detail"><span>⌖</span><p id="resepsiLocation">Nama tempat, alamat lengkap</p></div><a id="resepsiMap" class="button button-outline" href="https://maps.google.com" target="_blank" rel="noopener">Lihat Lokasi ↗</a></article>
+        </div>
+      </section>
+
+      <!-- Galeri -->
+      <section class="gallery-section section" id="gallery">
+        <div class="section-heading"><p class="eyebrow">LITTLE MOMENTS, BIG MEMORIES</p><h2>Galeri <em>Bahagia</em></h2><p>Beberapa momen yang ingin kami bagikan bersama Anda.</p></div>
+        <div class="gallery-grid" id="galleryGrid">
+          <button class="gallery-item gallery-tall" type="button" data-full="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=90" aria-label="Lihat foto galeri 1"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85" alt="Momen pernikahan 1" loading="lazy" /></button>
+          <button class="gallery-item" type="button" data-full="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1600&q=90" aria-label="Lihat foto galeri 2"><img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=85" alt="Momen pernikahan 2" loading="lazy" /></button>
+          <button class="gallery-item" type="button" data-full="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1600&q=90" aria-label="Lihat foto galeri 3"><img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=800&q=85" alt="Momen pernikahan 3" loading="lazy" /></button>
+          <button class="gallery-item" type="button" data-full="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1600&q=90" aria-label="Lihat foto galeri 4"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=85" alt="Momen pernikahan 4" loading="lazy" /></button>
+          <button class="gallery-item" type="button" data-full="https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?auto=format&fit=crop&w=1600&q=90" aria-label="Lihat foto galeri 5"><img src="https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?auto=format&fit=crop&w=800&q=85" alt="Momen pernikahan 5" loading="lazy" /></button>
+        </div>
+      </section>
+
+      <!-- Hadiah -->
+      <section class="gift-section" id="gift">
+        <div class="atm-card">
+          <!-- Logo Bank (pojok kanan atas) -->
+          <div class="atm-header">
+            <!-- Ganti src dengan link/file logo BCA milikmu, atau pakai teks di bawah -->
+            <span class="bank-logo">BCA</span>
+          </div>
+
+          <!-- Chip Kartu -->
+          <div class="atm-chip">
+            <svg width="46" height="34" viewBox="0 0 46 34" fill="none">
+              <defs>
+                <linearGradient id="chipGold" x1="0" y1="0" x2="46" y2="34" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F3DFA2"/>
+                  <stop offset="50%" stop-color="#D4AF5A"/>
+                  <stop offset="100%" stop-color="#B08938"/>
+                </linearGradient>
+              </defs>
+              <rect width="46" height="34" rx="6" fill="url(#chipGold)" stroke="#9C782D" stroke-width="1"/>
+              <path d="M15 0V34M31 0V34M0 11H15M31 11H46M0 23H15M31 23H46M15 17H31" stroke="#8C6A22" stroke-width="1"/>
+            </svg>
+          </div>
+
+          <!-- Nomor Rekening & Nama -->
+          <div class="atm-details">
+            <p class="rek-number" id="rek1">1234567890</p>
+            <p class="rek-name">Udin Saputra</p>
+          </div>
+
+          <!-- Tombol Copy (pojok kanan bawah) -->
+          <div class="atm-footer">
+            <button class="btn-copy" onclick="copyRek('rek1', this)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RSVP dan ucapan -->
+      <section class="rsvp-section section" id="rsvp">
+        <div class="section-heading"><p class="eyebrow">LEAVE YOUR WISHES</p><h2>Ucapan & <em>Konfirmasi</em></h2><p>Kirimkan doa dan konfirmasi kehadiran Anda melalui WhatsApp.</p></div>
+        <form class="rsvp-form" id="rsvpForm">
+          <label for="senderName">Nama lengkap</label><input id="senderName" name="senderName" type="text" placeholder="Tulis nama Anda" required maxlength="80" />
+          <label for="attendance">Konfirmasi kehadiran</label><select id="attendance" name="attendance" required><option value="" disabled selected>Pilih konfirmasi</option><option value="Hadir">Insyaallah hadir</option><option value="Tidak dapat hadir">Mohon maaf, belum bisa hadir</option><option value="Masih tentatif">Masih tentatif</option></select>
+          <label for="guestCount">Jumlah tamu</label><select id="guestCount" name="guestCount"><option value="1">1 orang</option><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option><option value="5">5 orang</option></select>
+          <label for="wishMessage">Ucapan dan doa</label><textarea id="wishMessage" name="wishMessage" rows="4" placeholder="Tuliskan doa terbaik untuk kedua mempelai..." maxlength="700"></textarea>
+          <button class="button button-dark button-wide" type="submit">Kirim melalui WhatsApp <span>↗</span></button>
+          <p class="form-note">Pesan akan dibuka di WhatsApp agar Anda dapat memeriksa dan mengirimkannya.</p>
+        </form>
+      </section>
+
+      <!-- Penutup -->
+      <section class="closing-section section">
+        <div class="closing-ornament">❧</div><p class="eyebrow">WITH LOVE AND GRATITUDE</p><h2>Merupakan suatu kehormatan<br />bagi kami apabila Anda berkenan hadir.</h2><p>Terima kasih atas doa, kasih sayang, dan perhatian yang diberikan.</p><p class="closing-salam">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p><div class="closing-names"><span id="closingBride">Nama Mempelai Wanita</span><b>&</b><span id="closingGroom">Nama Mempelai Pria</span></div>
+      </section>
+      <footer class="footer"><span id="footerNames">Nama Mempelai & Nama Mempelai</span><span>MR.Weding ♡</span></footer>
+    </div>
+  </main>
+
+  <!-- Modal Photobooth -->
+  <div class="pb-modal" id="photoboothModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="pb-frame">
+      <button type="button" class="pb-close" id="closePhotobooth" aria-label="Tutup Photobooth">×</button>
+
+      <!-- Bingkai Teks Atas -->
+      <div class="pb-overlay-top">
+        <p class="pb-subtitle">The Wedding of</p>
+        <h3 class="pb-couple" id="pbCouple">Rara &amp; Udin Saputra</h3>
+        <p class="pb-date">20 . 12 . 26</p>
+      </div>
+
+      <!-- Area Video Kamera / Hasil Foto + Bingkai Bunga -->
+      <video id="pbVideo" autoplay playsinline muted hidden></video>
+      <canvas id="pbCanvas" hidden></canvas>
+      <img class="pb-floral-frame" id="pbFrameImg" src="frame-bunga.png" alt="" />
+
+      <!-- Tampilan Awal (Minta Izin Kamera / Pilih Foto) -->
+      <div class="pb-prompt" id="pbPrompt">
+        <h4>Aktifkan Kamera</h4>
+        <p>Tekan Aktifkan Kamera agar browser meminta izin. Setelah muncul permintaan, pilih Izinkan.</p>
+        <div class="pb-actions">
+          <button type="button" class="pb-btn-primary" id="pbStartCam">Aktifkan Kamera</button>
+          <label class="pb-btn-secondary" for="pbUpload">Pilih Foto</label>
+          <input type="file" id="pbUpload" accept="image/*" hidden />
+        </div>
+      </div>
+
+      <!-- Tombol Jepret & Download (muncul setelah kamera aktif / foto dipilih) -->
+      <div class="pb-controls" id="pbControls" hidden>
+        <button type="button" class="pb-btn-capture" id="pbCapture">Ambil Foto</button>
+        <button type="button" class="pb-btn-primary" id="pbDownload" hidden>Download Foto</button>
+        <button type="button" class="pb-btn-secondary" id="pbRetake" hidden>Ulangi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox galeri -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto galeri" aria-hidden="true"><button id="closeLightbox" class="lightbox-close" type="button" aria-label="Tutup foto">×</button><img id="lightboxImage" src="" alt="Foto galeri ukuran penuh" /></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  
+  <audio id="backgroundMusic" loop preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
