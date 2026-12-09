@@ -46,7 +46,7 @@ const CONFIG = {
 
   // Sesuaikan dengan lokasi folder proyekmu.
   // Contoh jika assets berada satu tingkat di atas folder undangan:
-  musicUrl: "../assets/audio/music.mp3"
+  musicUrl: "assets/audio/music.mp3"
 };
 
 
